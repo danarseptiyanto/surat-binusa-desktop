@@ -83,10 +83,33 @@
       appWindow.toggleMaximize();
     });
 
-    // Double-click the drag area toggles maximize, like the native bar
-    document.getElementById("drag-region").addEventListener("dblclick", function () {
-      appWindow.toggleMaximize();
-    });
+    // Native-like move + double-click to maximize.
+    //
+    // Why manual startDragging() instead of relying only on
+    // `data-tauri-drag-region` (kept in index.html as a fallback)?
+    // On Windows the WebView swallows mousedown/dblclick inside a
+    // drag region, so a plain `dblclick` listener is unreliable and
+    // dragging alone needs the `core:window:allow-start-dragging`
+    // permission. Calling startDragging() on left-button mousedown
+    // is the officially recommended pattern and behaves like the
+    // native title bar. A second click within the OS double-click
+    // window (e.detail === 2) toggles maximize instead of dragging.
+    var titlebar = document.getElementById("titlebar");
+    function onTitlebarPress(e) {
+      if (e.button !== 0) return;
+      // Never hijack the window buttons (or any future interactive child).
+      if (e.target.closest("#window-controls, button, a, input, [data-no-drag]")) return;
+      if (e.detail === 2) {
+        e.preventDefault();
+        appWindow.toggleMaximize().catch(function () {});
+        return;
+      }
+      // Single left-press: begin a native window move.
+      e.preventDefault();
+      appWindow.startDragging().catch(function () {});
+    }
+    // One listener on the bar covers #drag-region via bubbling.
+    titlebar.addEventListener("mousedown", onTitlebarPress);
 
     // Keep maximize/restore glyph in sync (Windows tiling, Win+arrows, drag-to-snap)
     function syncMaxIcon() {
