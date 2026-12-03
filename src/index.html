@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Binusa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Custom title bar (Windows 11 style, frameless window) -->
+    <header id="titlebar">
+      <!-- draggable region: app identity -->
+      <div id="drag-region" data-tauri-drag-region>
+        <span class="app-icon" data-tauri-drag-region>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5" fill="#2563eb"/>
+            <path d="M3.5 6.5 12 13l8.5-6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="app-title" data-tauri-drag-region>Surat Binusa</span>
+      </div>
+
+      <!-- window controls -->
+      <div id="window-controls">
+        <button id="btn-refresh" class="ctl-btn" title="Muat ulang (F5)" aria-label="Refresh">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path id="refresh-icon-path" d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89M13.5 1.5v3h-3"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="ctl-divider"></div>
+        <button id="btn-min" class="ctl-btn" title="Minimize" aria-label="Minimize">
+          <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true">
+            <path d="M1 5.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="btn-max" class="ctl-btn" title="Maximize" aria-label="Maximize / Restore">
+          <svg id="icon-maximize" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true">
+            <rect x="1.2" y="1.2" width="8.6" height="8.6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <svg id="icon-restore" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:none">
+            <rect x="3" y="1.2" width="6.8" height="6.8" fill="var(--titlebar-bg)" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M3 4.2H1.2v5.6h5.6V8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <button id="btn-close" class="ctl-btn ctl-close" title="Close" aria-label="Close">
+          <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true">
+            <path d="M1.2 1.2l8.6 8.6M9.8 1.2l-8.6 8.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Web content -->
+    <main id="content">
+      <div id="splash">
+        <div class="spinner"></div>
+        <p>Memuat Surat Binusa…</p>
+      </div>
+      <iframe
+        id="webview"
+        src="https://surat.binusa.my.id/dashboard"
+        title="Surat Binusa Dashboard"
+        allow="fullscreen; clipboard-read; clipboard-write"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

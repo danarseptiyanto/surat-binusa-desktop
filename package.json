@@ -1,0 +1,17 @@
+{
+  "name": "surat-binusa-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Surat Binusa — lightweight Windows desktop wrapper for https://surat.binusa.my.id/dashboard",
+  "type": "module",
+  "scripts": {
+    "serve": "serve -l 1420 src",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "serve": "^14.2.0"
+  }
+}
